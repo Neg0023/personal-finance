@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+  - packages/*
+patchedDependencies:
+  metro-file-map@0.88.2: patches/metro-file-map@0.88.2.patch

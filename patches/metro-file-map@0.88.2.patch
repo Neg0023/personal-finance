@@ -1,0 +1,26 @@
+diff --git a/src/crawlers/node/index.js b/src/crawlers/node/index.js
+index 0aa9974efee8a9ed074274b79d1d87063ecb58f6..4bcfab1390482124e61b02cbb7d69be85a1b5f0f 100644
+--- a/src/crawlers/node/index.js
++++ b/src/crawlers/node/index.js
+@@ -133,7 +133,7 @@ async function find(options, watchers) {
+                     stat.size,
+                     0,
+                     null,
+-                    isSymbolicLink ? 1 : 0,
++                    stat.isSymbolicLink() ? 1 : 0,
+                   ]);
+                 }
+                 resolveIfDone();
+diff --git a/src/crawlers/node/index.js.flow b/src/crawlers/node/index.js.flow
+index 3542cffa305c1747165d030ec5f65c93a4789244..10a00730be5c80826ad7ce8f2440e2681bd76c5d 100644
+--- a/src/crawlers/node/index.js.flow
++++ b/src/crawlers/node/index.js.flow
+@@ -149,7 +149,7 @@ async function find(
+                   stat.size,
+                   0,
+                   null,
+-                  isSymbolicLink ? 1 : 0,
++                  stat.isSymbolicLink() ? 1 : 0,
+                 ]);
+               }
+               resolveIfDone();

@@ -1,0 +1,31 @@
+{
+  "name": "personal-finance",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.24.0 <25",
+    "pnpm": "11.25.0"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @personal-finance/contracts build && pnpm --filter @personal-finance/api dev",
+    "start:api": "pnpm --filter @personal-finance/api start",
+    "start:metro": "pnpm --filter @personal-finance/contracts build && pnpm --filter @personal-finance/mobile start",
+    "android": "pnpm --filter @personal-finance/contracts build && pnpm --filter @personal-finance/mobile android",
+    "build:android": "pnpm --filter @personal-finance/contracts build && pnpm --filter @personal-finance/mobile build:android",
+    "build": "pnpm -r build",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write \"**/*.{ts,tsx,js,cjs,mjs,json,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,cjs,mjs,json,yml,yaml}\"",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @personal-finance/contracts build && pnpm -r test",
+    "secrets:scan": "gitleaks dir . --redact"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.8.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.57.0"
+  }
+}
